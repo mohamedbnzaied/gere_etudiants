@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>mini projet</title>
+    <style>
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h6>Acceuil</h6>
+    <form id="form">
+        <input type="text" id="ID" name="ID" placeholder="ID">
+        <input type="text" id="prenom" name="prenom" placeholder="prenom">
+        <input type="text" id="Nom" name="Nom" placeholder="Nom">
+        <input type="text" id="Email" name="Email" placeholder="Email">
+        <br>
+        <br>
+        <table id="tableEtudiants">
+            <thead>
+                <tr>
+                    <th>N</th>
+                    <th>ID</th>
+                    <th>Prenom</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <button type="button" onclick="submitform()">submit</button>
+    </form>
+    <script>
+        let etudiant = [];
+
+        function submitform() {
+            let ID1 = document.getElementById('ID').value;
+            let Prenom1 = document.getElementById('prenom').value;
+            let nom1 = document.getElementById('Nom').value;
+            let Email1 = document.getElementById('Email').value;
+
+            if (ID1 === '' || Prenom1 === '' || nom1 === '' || Email1 === '') {
+                alert("remplissez tous les champs.");
+                return false;
+            }
+
+            if (isNaN(parseInt(ID1))) {
+                alert("L'ID ne doit contenir que des chiffres.");
+                return false; 
+            }
+
+            if (etudiant.some(Id => Id.ID === ID1)) {
+                alert("L'identifiant existe déjà.");
+                return false;
+            }
+
+            if (etudiant.some(etud => etud.Email === Email1)) {
+                alert("L'email existe déjà.");
+                return false;
+            }
+            
+            let studentsTable = document.getElementById("tableEtudiants");
+            let newRow = studentsTable.insertRow(-1); 
+            
+            let cellN = newRow.insertCell(0);
+            let cellID = newRow.insertCell(1);
+            let cellPrenom = newRow.insertCell(2);
+            let cellNom = newRow.insertCell(3);
+            let cellEmail = newRow.insertCell(4);
+            let cellAction = newRow.insertCell(5);
+
+            cellN.innerText = etudiant.length + 1; 
+            cellID.innerText = ID1;
+            cellPrenom.innerText = Prenom1;
+            cellNom.innerText = nom1;
+            cellEmail.innerText = Email1;
+            cellAction.innerHTML = `<button onclick="suprime(this)">supprimer</button>
+                                    <button onclick="modifier(this)">Modifier</button>`;
+            
+            etudiant.push({ID: ID1, Prenom: Prenom1, Nom: nom1, Email: Email1});
+        }
+
+        function suprime(button) {
+            let row = button.parentNode.parentNode;
+            let index = row.rowIndex;
+            document.getElementById("tableEtudiants").deleteRow(index);
+            etudiant.splice(index - 1, 1); 
+        }
+
+        function modifier(button) {
+            let row = button.parentNode.parentNode;
+            let cells = row.getElementsByTagName("td");
+            document.getElementById('ID').value = cells[1].innerText;
+            document.getElementById('prenom').value = cells[2].innerText;
+            document.getElementById('Nom').value = cells[3].innerText;
+            document.getElementById('Email').value = cells[4].innerText;
+            suprime(button); 
+        }
+    </script>
+</body>
+</html>
